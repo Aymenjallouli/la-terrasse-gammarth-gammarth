@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Carte — La Terrasse Gammarth</title>
+<meta name="description" content="Découvrez la carte de La Terrasse Gammarth : entrées tunisiennes, plats méditerranéens, grillades de la mer, desserts orientaux et boissons fraîches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET + ROOT ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-deep:    #0D1F3C;
+  --c-terra:   #C96B47;
+  --c-gold:    #C8A96E;
+  --c-sand:    #E0D3C0;
+  --c-bg:      #F5F0EA;
+  --c-bg-warm: #FDFAF6;
+  --c-text:    #1C1612;
+  --c-muted:   #7A6B5E;
+  --c-white:   #FFFFFF;
+  --font-d:    'Cinzel', serif;
+  --font-b:    'Lato', sans-serif;
+  --max-w:     1160px;
+  --ease:      cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-b);
+  color: var(--c-text);
+  background: var(--c-bg-warm);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── REVEAL ─────────────────────────────────── */
+[data-reveal] {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+[data-reveal].revealed { opacity: 1; transform: translateY(0); }
+[data-reveal][data-d="1"] { transition-delay: 0.10s; }
+[data-reveal][data-d="2"] { transition-delay: 0.20s; }
+[data-reveal][data-d="3"] { transition-delay: 0.32s; }
+
+/* ─── NAV ──────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem 2.5rem;
+  background: rgba(13,31,60,0.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: padding 0.3s ease;
+}
+.nav.compact { padding: 1rem 2.5rem; }
+.nav-logo {
+  font-family: var(--font-d);
+  font-size: clamp(0.82rem, 1.6vw, 1rem);
+  font-weight: 600; letter-spacing: 0.22em;
+  color: var(--c-white); text-transform: uppercase; z-index: 1002;
+}
+.nav-links {
+  display: flex; gap: 2.8rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.82); font-weight: 400; transition: color 0.3s;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--c-gold); }
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px; z-index: 1002;
+}
+.nav-toggle span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--c-white);
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ─── PAGE HERO ──────────────────────────────── */
+.page-hero {
+  position: relative; height: 52vh; min-height: 360px;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  padding-top: 80px;
+}
+.page-hero-bg {
+  position: absolute; inset: -10%;
+  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80');
+  background-size: cover; background-position: center;
+}
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,31,60,0.88) 0%, rgba(13,31,60,0.6) 100%);
+}
+.page-hero-content {
+  position: relative; z-index: 2; text-align: center; padding: 0 1.5rem;
+}
+.page-hero-eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--c-gold); margin-bottom: 1rem;
+}
+.page-hero-title {
+  font-family: var(--font-d);
+  font-size: clamp(2.2rem, 7vw, 5rem);
+  font-weight: 400; letter-spacing: 0.14em;
+  color: var(--c-white); line-height: 1;
+  margin-bottom: 1.2rem; text-transform: uppercase;
+}
+.page-hero-rule {
+  width: 50px; height: 1px; background: var(--c-gold); margin: 0 auto 1.2rem;
+}
+.page-hero-sub {
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ─── MENU BODY ────────────────────────────── */
+.menu-body { padding: 0; }
+
+.menu-category {
+  padding: 5.5rem 2.5rem;
+}
+.menu-category:nth-child(odd)  { background: var(--c-bg-warm); }
+.menu-category:nth-child(even) { background: var(--c-bg); }
+
+.menu-category-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: 280px 1fr; gap: 5rem; align-items: start;
+}
+.menu-category-meta { position: sticky; top: 120px; }
+.menu-cat-number {
+  font-family: var(--font-d);
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 400; color: var(--c-sand); line-height: 1;
+  margin-bottom: 0.5rem; display: block;
+}
+.menu-cat-label {
+  font-size: 0.68rem; letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--c-terra); margin-bottom: 0.8rem;
+}
+.menu-cat-title {
+  font-family: var(--font-d);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 400; color: var(--c-deep); margin-bottom: 1rem;
+}
+.menu-cat-desc {
+  font-size: 0.9rem; color: var(--c-muted);
+  line-height: 1.8; font-weight: 300; max-width: 240px;
+}
+.menu-cat-accent {
+  display: block; width: 40px; height: 2px;
+  background: var(--c-gold); margin-top: 1.8rem;
+}
+
+/* ─── MENU ITEMS ───────────────────────────── */
+.menu-items { padding-top: 0.5rem; }
+.menu-item {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--c-sand);
+  transition: padding-left 0.3s var(--ease);
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { padding-left: 0.6rem; }
+.item-header {
+  display: flex; align-items: baseline;
+  justify-content: space-between; gap: 1.5rem;
+  margin-bottom: 0.45rem;
+}
+.item-name {
+  font-family: var(--font-d);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 400; color: var(--c-deep); line-height: 1.3;
+}
+.item-tag {
+  flex-shrink: 0; font-size: 0.62rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--c-terra); background: rgba(201,107,71,0.1);
+  padding: 0.2rem 0.6rem; border-radius: 2px;
+}
+.item-desc {
+  font-size: 0.88rem; color: var(--c-muted);
+  line-height: 1.75; font-weight: 300;
+}
+
+/* ─── NOTE AT BOTTOM ─────────────────────────── */
+.menu-note {
+  background: var(--c-deep); padding: 4rem 2.5rem; text-align: center;
+}
+.menu-note-inner { max-width: 600px; margin: 0 auto; }
+.menu-note p {
+  font-size: 0.88rem; color: rgba(255,255,255,0.6);
+  line-height: 1.85; margin-bottom: 1.6rem; font-weight: 300;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-b); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.9rem 2.1rem; border-radius: 2px;
+  transition: all 0.32s var(--ease); cursor: pointer; white-space: nowrap; min-height: 44px;
+}
+.btn-primary {
+  background: var(--c-terra); color: var(--c-white); border: 2px solid var(--c-terra);
+}
+.btn-primary:hover { background: transparent; color: var(--c-terra); }
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer {
+  background: var(--c-deep); color: rgba(255,255,255,0.65);
+  padding: 4.5rem 2.5rem 2rem;
+}
+.footer-inner { max-width: var(--max-w); margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem; padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 2rem;
+}
+.footer-brand {
+  font-family: var(--font-d); font-size: 1.3rem;
+  color: var(--c-white); letter-spacing: 0.16em; margin-bottom: 0.8rem;
+}
+.footer-tagline {
+  font-size: 0.88rem; line-height: 1.8; max-width: 270px; font-weight: 300;
+}
+.footer-h {
+  font-family: var(--font-d); font-size: 0.68rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--c-gold); margin-bottom: 1.2rem;
+}
+.footer-ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.footer-ul a, .footer-ul li {
+  font-size: 0.88rem; color: rgba(255,255,255,0.58); transition: color 0.3s;
+}
+.footer-ul a:hover { color: var(--c-white); }
+.footer-bottom {
+  text-align: center; font-size: 0.72rem; color: rgba(255,255,255,0.3);
+}
+
+/* ─── FLOATING CTA ────────────────────────── */
+.fcta {
+  position: fixed; bottom: 2rem; right: 1.5rem; z-index: 900;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.fcta-btn {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.72rem 1.3rem; border-radius: 50px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+  color: var(--c-white); min-height: 44px;
+  box-shadow: 0 4px 22px rgba(0,0,0,0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.fcta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
+.fcta-call { background: var(--c-terra); }
+.fcta-wa   { background: #25D366; }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 900px) {
+  .menu-category-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .menu-category-meta  { position: static; }
+  .menu-category { padding: 4rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; inset: 0; background: var(--c-deep);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.8rem; z-index: 1001;
+    opacity: 0; pointer-events: none; transform: translateY(-100%);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .nav-links.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+  .nav-links a { font-size: 1.1rem; }
+  .nav-toggle { display: flex; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+  <a href="./index.html" class="nav-logo" aria-label="La Terrasse Gammarth — Accueil">La Terrasse</a>
+  <ul class="nav-links" id="nav-links" role="list">
+    <li><a href="./index.html#about">Notre Histoire</a></li>
+    <li><a href="./menu.html" aria-current="page">La Carte</a></li>
+    <li><a href="./index.html#galerie">Galerie</a></li>
+    <li><a href="./index.html#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE HERO -->
+<header class="page-hero" aria-label="La Carte">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-overlay" aria-hidden="true"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow">La Terrasse Gammarth</p>
+    <h1 class="page-hero-title">La Carte</h1>
+    <div class="page-hero-rule" aria-hidden="true"></div>
+    <p class="page-hero-sub">Cuisine Méditerranéenne &amp; Tunisienne</p>
+  </div>
+</header>
+
+<!-- MENU BODY -->
+<main class="menu-body" aria-label="Menu complet">
+
+  <!-- Entrées -->
+  <section class="menu-category" aria-labelledby="cat-entrees">
+    <div class="menu-category-inner">
+      <div class="menu-category-meta" data-reveal>
+        <span class="menu-cat-number" aria-hidden="true">01</span>
+        <p class="menu-cat-label">Pour commencer</p>
+        <h2 class="menu-cat-title" id="cat-entrees">Entrées</h2>
+        <p class="menu-cat-desc">Des saveurs tunisiennes authentiques pour ouvrir l'appétit — légères, parfumées, généreuses.</p>
+        <span class="menu-cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="menu-items">
+        <article class="menu-item" data-reveal>
+          <div class="item-header">
+            <h3 class="item-name">Salade Méchouia</h3>
+            <span class="item-tag">Végétarien</span>
+          </div>
+          <p class="item-desc">Poivrons et tomates grillés au feu de bois, thon, câpres, olives, huile d'olive extra-vierge et harissa douce.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="1">
+          <div class="item-header">
+            <h3 class="item-name">Brik à l'Œuf</h3>
+            <span class="item-tag">Signature</span>
+          </div>
+          <p class="item-desc">Feuille de brick croustillante, œuf mollet, thon de qualité, fromage fondu et câpres — servie avec quartier de citron.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="2">
+          <div class="item-header">
+            <h3 class="item-name">Houmous Maison</h3>
+            <span class="item-tag">Végétarien</span>
+          </div>
+          <p class="item-desc">Pois chiches mixés, tahini artisanal, citron, ail, paprika fumé et huile d'olive — servi avec pain maison tiède.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="3">
+          <div class="item-header">
+            <h3 class="item-name">Plateau de Mezze</h3>
+            <span class="item-tag">À partager</span>
+          </div>
+          <p class="item-desc">Sélection de dips et petites bouchées de la cuisine tunisienne : houmous, méchouia, olives marinées et pain grillé.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plats Principaux -->
+  <section class="menu-category" aria-labelledby="cat-plats">
+    <div class="menu-category-inner">
+      <div class="menu-category-meta" data-reveal>
+        <span class="menu-cat-number" aria-hidden="true">02</span>
+        <p class="menu-cat-label">Le cœur du repas</p>
+        <h2 class="menu-cat-title" id="cat-plats">Plats Principaux</h2>
+        <p class="menu-cat-desc">Des classiques méditerranéens revisités avec des produits frais du marché et de la mer.</p>
+        <span class="menu-cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="menu-items">
+        <article class="menu-item" data-reveal>
+          <div class="item-header">
+            <h3 class="item-name">Couscous Royal</h3>
+            <span class="item-tag">Signature</span>
+          </div>
+          <p class="item-desc">Semoule fine au beurre rance, agneau confit longuement mijoté, merguez maison, légumes du marché et harissa de notre cuisine.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="1">
+          <div class="item-header">
+            <h3 class="item-name">Grillades de la Mer</h3>
+            <span class="item-tag">Prise du jour</span>
+          </div>
+          <p class="item-desc">Poisson frais du jour mariné aux herbes du maquis, cuit sur braises, accompagné de légumes grillés et riz parfumé au safran.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="2">
+          <div class="item-header">
+            <h3 class="item-name">Tajine d'Agneau</h3>
+            <span class="item-tag">Traditionnel</span>
+          </div>
+          <p class="item-desc">Agneau mijoté lentement au citron confit, olives vertes et amandes grillées — servi avec semoule dorée ou pain maison.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="3">
+          <div class="item-header">
+            <h3 class="item-name">Pasta Méditerranéenne</h3>
+            <span class="item-tag">Mer</span>
+          </div>
+          <p class="item-desc">Pâtes fraîches, crevettes royales, tomates cerises confites, basilic frais, vin blanc et zeste de citron.</p>
+        </article>
+        <article class="menu-item" data-reveal>
+          <div class="item-header">
+            <h3 class="item-name">Brochettes Mixtes</h3>
+            <span class="item-tag">Grillade</span>
+          </div>
+          <p class="item-desc">Brochettes d'agneau et de poulet marinées aux épices, servies avec légumes grillés, frites maison et sauce harissa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desserts -->
+  <section class="menu-category" aria-labelledby="cat-desserts">
+    <div class="menu-category-inner">
+      <div class="menu-category-meta" data-reveal>
+        <span class="menu-cat-number" aria-hidden="true">03</span>
+        <p class="menu-cat-label">Pour finir</p>
+        <h2 class="menu-cat-title" id="cat-desserts">Desserts</h2>
+        <p class="menu-cat-desc">Des douceurs qui rendent hommage à la pâtisserie orientale et aux traditions méditerranéennes.</p>
+        <span class="menu-cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="menu-items">
+        <article class="menu-item" data-reveal>
+          <div class="item-header">
+            <h3 class="item-name">Makroud au Miel</h3>
+            <span class="item-tag">Traditionnel</span>
+          </div>
+          <p class="item-desc">Gâteau de semoule aux dattes parfumé à la fleur d'oranger, nappé de miel de thym — servi tiède.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="1">
+          <div class="item-header">
+            <h3 class="item-name">Crème Brûlée à l'Orange</h3>
+            <span class="item-tag">Maison</span>
+          </div>
+          <p class="item-desc">Crème onctueuse infusée à la fleur d'oranger et zeste de citron, caramel croustillant brûlé à la minute.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="2">
+          <div class="item-header">
+            <h3 class="item-name">Assortiment Oriental</h3>
+            <span class="item-tag">À partager</span>
+          </div>
+          <p class="item-desc">Plateau de pâtisseries orientales : baklava aux pistaches, cornes de gazelle, loukoums au miel et rose — avec café tunisien.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="3">
+          <div class="item-header">
+            <h3 class="item-name">Fruits de Saison</h3>
+            <span class="item-tag">Léger</span>
+          </div>
+          <p class="item-desc">Sélection de fruits frais de saison, servie avec un coulis de menthe et une touche de miel de fleurs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boissons -->
+  <section class="menu-category" aria-labelledby="cat-boissons">
+    <div class="menu-category-inner">
+      <div class="menu-category-meta" data-reveal>
+        <span class="menu-cat-number" aria-hidden="true">04</span>
+        <p class="menu-cat-label">Pour se désaltérer</p>
+        <h2 class="menu-cat-title" id="cat-boissons">Boissons</h2>
+        <p class="menu-cat-desc">Des boissons fraîches et chaudes, préparées avec soin pour accompagner chaque moment.</p>
+        <span class="menu-cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="menu-items">
+        <article class="menu-item" data-reveal>
+          <div class="item-header">
+            <h3 class="item-name">Cocktails de Fruits Frais</h3>
+            <span class="item-tag">Sans alcool</span>
+          </div>
+          <p class="item-desc">Pastèque-menthe, mangue-gingembre, fraise-basilic ou pêche-citron — préparés à la minute avec des fruits de saison.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="1">
+          <div class="item-header">
+            <h3 class="item-name">Thé à la Menthe</h3>
+            <span class="item-tag">Traditionnel</span>
+          </div>
+          <p class="item-desc">Préparation traditionnelle tunisienne, servi en théière avec pignons de pin grillés et feuilles de menthe fraîche.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="2">
+          <div class="item-header">
+            <h3 class="item-name">Café Tunisien</h3>
+            <span class="item-tag">Artisanal</span>
+          </div>
+          <p class="item-desc">Préparation artisanale à la cardamome, servi avec une pâtisserie maison. Également disponible en express ou noisette.</p>
+        </article>
+        <article class="menu-item" data-reveal data-d="3">
+          <div class="item-header">
+            <h3 class="item-name">Eaux &amp; Boissons Fraîches</h3>
+            <span class="item-tag">Rafraîchissant</span>
+          </div>
+          <p class="item-desc">Eaux minérales plates ou gazeuses, sodas, jus de fruits frais pressés ou limonade maison.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- NOTE -->
+<div class="menu-note">
+  <div class="menu-note-inner">
+    <p>La carte est susceptible de varier selon les arrivages du marché et la saisonnalité des produits. Pour toute allergie ou demande spéciale, notre équipe sera ravie de vous conseiller.</p>
+    <a href="tel:+21671911267" class="btn btn-primary">Réserver une table</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">La Terrasse</p>
+        <p class="footer-tagline">Cuisine méditerranéenne au cœur de Gammarth. Un cadre d'exception, des saveurs authentiques face à la mer.</p>
+      </div>
+      <div>
+        <p class="footer-h">Navigation</p>
+        <ul class="footer-ul">
+          <li><a href="./index.html#about">Notre Histoire</a></li>
+          <li><a href="./menu.html">La Carte</a></li>
+          <li><a href="./index.html#galerie">Galerie</a></li>
+          <li><a href="./index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Contact</p>
+        <ul class="footer-ul">
+          <li><a href="tel:+21671911267">+216 71 911 267</a></li>
+          <li>W7FG+RCJ, Gammarth</li>
+          <li>Tunisie</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; 2025 La Terrasse Gammarth. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="fcta" aria-label="Actions rapides de contact">
+  <a href="tel:+21671911267" class="fcta-btn fcta-call" aria-label="Appeler La Terrasse Gammarth">
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+      <path d="M3 1H6L7.5 4.5L5.5 6C6.37 7.73 7.77 9.13 9.5 10L11 8L14.5 9.5V12.5C14.5 13.33 13.83 14 13 14C6.65 14 1.5 8.85 1.5 2.5C1.5 1.67 2.17 1 3 1Z" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Appeler
+  </a>
+  <a href="https://wa.me/21671911267" class="fcta-btn fcta-wa" aria-label="Écrire sur WhatsApp">
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="white" aria-hidden="true">
+      <path d="M8.5 1C4.36 1 1 4.36 1 8.5C1 9.84 1.37 11.1 2 12.18L1 16L4.93 15.02C5.97 15.62 7.19 15.97 8.5 15.97C12.64 15.97 16 12.61 16 8.47C16 4.33 12.64 1 8.5 1ZM12.08 10.96C11.91 11.41 11.17 11.82 10.78 11.86C10.4 11.9 9.97 11.92 9.5 11.74C9.21 11.63 8.82 11.49 8.33 11.28C6.5 10.45 5.31 8.58 5.22 8.45C5.13 8.31 4.44 7.41 4.44 6.47C4.44 5.54 4.93 5.08 5.1 4.9C5.27 4.71 5.48 4.67 5.6 4.67H5.88C6 4.67 6.15 4.62 6.3 4.97L6.82 6.18C6.96 6.52 6.84 6.71 6.74 6.85L6.45 7.21C6.35 7.32 6.34 7.45 6.4 7.56C6.65 8.04 7.05 8.62 7.52 9.01C8.12 9.52 8.64 9.72 8.89 9.82C9.01 9.87 9.15 9.85 9.24 9.74L9.68 9.26C9.79 9.14 9.95 9.17 10.11 9.24L11.44 9.87C11.62 9.95 11.73 9.99 11.76 10.07C11.79 10.15 11.79 10.49 12.08 10.96Z"/>
+    </svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Nav compact on scroll
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('compact', window.scrollY > 50);
+  }, { passive: true });
+
+  // Hamburger
+  var toggle   = document.getElementById('nav-toggle');
+  var navLinks = document.getElementById('nav-links');
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.classList.toggle('open');
+      navLinks.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        toggle.classList.remove('open');
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          revObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { revObs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('revealed'); });
+  }
+})();
+</script>
+</body>
+</html>
